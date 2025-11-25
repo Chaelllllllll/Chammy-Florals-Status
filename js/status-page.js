@@ -52,15 +52,15 @@ function showFallbackStatus(error) {
             website_status: 'outage',
             mobile_app_status: 'outage',
             database_status: 'outage',
-            message: 'Systems appear to be down',
+            message: 'Unable to connect to monitoring system',
             last_check: new Date().toISOString()
         },
         activeIncidents: [{
-            title: 'System Outage Detected',
-            description: `Unable to connect to monitoring API. ${error.message}. All services may be affected.`,
+            title: 'Monitoring System Connection Failed',
+            description: `Cannot reach the status monitoring API. This may indicate a network issue or system outage. Error: ${error.message}`,
             severity: 'critical',
             status: 'ongoing',
-            affected_systems: ['website', 'mobile_app', 'database'],
+            affected_systems: ['monitoring'],
             created_at: new Date().toISOString()
         }],
         metrics: {
@@ -75,20 +75,31 @@ function showFallbackStatus(error) {
     displayMetrics(fallbackData.metrics);
     updateRefreshTime();
     
-    // Add warning banner
-    const overallStatusDiv = document.querySelector('.overall-status');
-    if (overallStatusDiv && !document.getElementById('fallbackWarning')) {
+    // Remove any existing warning banner first
+    const existingWarning = document.getElementById('fallbackWarning');
+    if (existingWarning) {
+        existingWarning.remove();
+    }
+    
+    // Add warning banner at the top of content
+    const contentDiv = document.getElementById('content');
+    if (contentDiv) {
         const warning = document.createElement('div');
         warning.id = 'fallbackWarning';
-        warning.className = 'alert alert-warning mt-3';
+        warning.className = 'alert alert-danger mb-4';
+        warning.style.borderLeft = '4px solid #dc3545';
         warning.innerHTML = `
-            <i class="fas fa-exclamation-triangle"></i>
-            <strong>Note:</strong> Unable to reach monitoring system. Status shown is based on connection failure.
-            <button class="btn btn-sm btn-outline-warning ms-2" onclick="location.reload()">
-                <i class="fas fa-sync-alt"></i> Retry
-            </button>
+            <div class="d-flex align-items-center justify-content-between flex-wrap">
+                <div class="mb-2 mb-md-0">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    <strong>Connection Issue:</strong> Unable to reach monitoring system. The status shown may not reflect current system state.
+                </div>
+                <button class="btn btn-sm btn-outline-danger" onclick="location.reload()">
+                    <i class="fas fa-sync-alt me-1"></i> Retry Connection
+                </button>
+            </div>
         `;
-        overallStatusDiv.appendChild(warning);
+        contentDiv.insertBefore(warning, contentDiv.firstChild);
     }
 }
 
