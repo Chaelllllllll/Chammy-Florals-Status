@@ -1,19 +1,24 @@
 body {
-      background-color: #fff5f8;
-      color: #5a4a4a;
-      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #fafafa 0%, #fff5f8 100%);
+      color: #2d2d2d;
+      font-family: 'Inter', 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+      line-height: 1.6;
+      letter-spacing: -0.01em;
     }
     /* Admin navbar: cleaner, professional appearance */
     .navbar {
-      background-color: #ffffff; /* crisp white */
-      border-bottom: 1px solid rgba(16,24,40,0.06);
-      padding-top: .6rem;
-      padding-bottom: .6rem;
+      background-color: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 111, 155, 0.08);
+      padding-top: 0.8rem;
+      padding-bottom: 0.8rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
     }
     .navbar-brand {
       font-weight: 700;
-      color: #3a2b33 !important;
-      letter-spacing: .2px;
+      color: #1a1a1a !important;
+      letter-spacing: -0.02em;
+      font-size: 1.25rem;
     }
     .navbar .nav-link {
       color: #5b4952 !important;
@@ -56,28 +61,76 @@ body {
       border-radius: 15px 15px 0 0;
     }
     .btn-pink {
-      background-color: #ff6f9b;
+      background: linear-gradient(135deg, #ff6f9b 0%, #ff5588 100%);
       color: white;
       border: none;
-      box-shadow: 0 2px 6px rgba(255,111,155,0.18);
+      box-shadow: 0 4px 12px rgba(255,111,155,0.25);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-pink::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s;
     }
     .btn-pink:hover {
-      background-color: #ff5588;
+      background: linear-gradient(135deg, #ff5588 0%, #ff4477 100%);
+      box-shadow: 0 6px 20px rgba(255,111,155,0.35);
+      transform: translateY(-2px);
+    }
+    .btn-pink:hover::before {
+      left: 100%;
+    }
+    .btn-pink:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 8px rgba(255,111,155,0.3);
     }
     .text-pink { color: #ff6f9b !important; }
     .btn-outline-pink {
       color: #ff6f9b;
-      border: 1px solid #ff6f9b;
+      border: 2px solid #ff6f9b;
       background: transparent;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
     .btn-outline-pink:hover {
-      background: rgba(255,111,155,0.08);
+      background: linear-gradient(135deg, rgba(255,111,155,0.1) 0%, rgba(255,111,155,0.15) 100%);
+      border-color: #ff5588;
+      color: #ff5588;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(255,111,155,0.2);
+    }
+    .btn-outline-pink:active {
+      transform: translateY(0);
     }
     footer {
-      background-color: #ffcce1;
+      background: linear-gradient(135deg, #ffe5f0 0%, #ffd4e5 100%);
       color: #5a3b4e;
-      padding: 30px 0;
+      padding: 40px 0;
       text-align: center;
+      border-top: 1px solid rgba(255, 111, 155, 0.2);
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.03);
+    }
+    footer p {
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+    footer a {
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+    footer a:hover {
+      transform: translateY(-3px) scale(1.1);
+      filter: brightness(1.1) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
     }
     .modal-content {
       border-radius: 12px;
@@ -824,16 +877,22 @@ body.admin-page {
 /* Status Page Specific Styles */
 .loading {
   text-align: center;
-  padding: 60px 20px;
+  padding: 80px 20px;
   color: #6c757d;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
 .loading i {
-  font-size: 3rem;
+  font-size: 3.5rem;
   color: #ff6f9b;
-  animation: spin 1s linear infinite;
+  animation: spin 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
   display: block;
-  margin-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  filter: drop-shadow(0 4px 12px rgba(255, 111, 155, 0.2));
 }
 
 @keyframes spin {
@@ -844,28 +903,85 @@ body.admin-page {
 .loading p {
   font-size: 1.1rem;
   margin-top: 1rem;
+  font-weight: 500;
+  color: #555;
 }
 
 .overall-status {
-  background: linear-gradient(135deg, #fff 0%, #fff5f8 100%);
-  border-radius: 15px;
-  padding: 2.5rem;
+  background: linear-gradient(135deg, #ffffff 0%, #fff9fc 100%);
+  border-radius: 20px;
+  padding: 3rem 2.5rem;
   text-align: center;
-  margin-bottom: 2rem;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  margin-bottom: 2.5rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(255, 111, 155, 0.04);
+  border: 1px solid rgba(255, 111, 155, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.overall-status::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #ff6f9b 0%, #ff8fab 50%, #ff6f9b 100%);
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
 }
 
 .overall-status h2 {
-  color: #3a2b33;
+  color: #1a1a1a;
   font-weight: 700;
-  margin-bottom: 1rem;
-  font-size: 2rem;
+  margin-bottom: 1.25rem;
+  font-size: 2.25rem;
+  letter-spacing: -0.03em;
+}
+
+.overall-status h2 i.fa-check-circle {
+  color: #28a745;
+}
+
+.overall-status h2 i.fa-exclamation-triangle {
+  color: #ffc107;
+}
+
+.overall-status h2 i.fa-times-circle {
+  color: #dc3545;
+}
+
+.overall-status h2 i.fa-tools {
+  color: #17a2b8;
+}
+
+/* Make the entire h2 green when operational */
+.overall-status h2.status-operational {
+  color: #28a745;
+}
+
+.overall-status h2.status-degraded {
+  color: #ffc107;
+}
+
+.overall-status h2.status-outage {
+  color: #dc3545;
+}
+
+.overall-status h2.status-maintenance {
+  color: #17a2b8;
 }
 
 .overall-status .incident-time {
   color: #6c757d;
   font-size: 0.95rem;
-  margin-top: 1rem;
+  margin-top: 1.25rem;
+  font-weight: 500;
 }
 
 #overallBadge {
@@ -883,123 +999,182 @@ body.admin-page {
 .services-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.5rem;
-  margin-bottom: 2rem;
+  gap: 1.75rem;
+  margin-bottom: 2.5rem;
 }
 
 .service-card {
   background: white;
-  border-radius: 12px;
-  padding: 1.5rem;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 16px;
+  padding: 2rem 1.75rem;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04), 0 1px 4px rgba(0, 0, 0, 0.02);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(255, 111, 155, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #ff6f9b, #ff8fab);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
 }
 
 .service-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  transform: translateY(-5px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(255, 111, 155, 0.12);
+  border-color: rgba(255, 111, 155, 0.2);
+}
+
+.service-card:hover::before {
+  transform: scaleX(1);
 }
 
 .service-card h3 {
-  color: #3a2b33;
-  font-size: 1.2rem;
+  color: #1a1a1a;
+  font-size: 1.25rem;
   font-weight: 600;
-  margin-bottom: 0.8rem;
+  margin-bottom: 1rem;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.65rem;
+  letter-spacing: -0.02em;
 }
 
 .service-card h3 i {
   color: #ff6f9b;
+  font-size: 1.35rem;
 }
 
 .service-status {
   display: inline-block;
-  padding: 0.4rem 1rem;
-  border-radius: 20px;
-  font-size: 0.9rem;
+  padding: 0.5rem 1.25rem;
+  border-radius: 24px;
+  font-size: 0.875rem;
   font-weight: 600;
-  margin-top: 0.5rem;
+  margin-top: 0.75rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
-.service-status.operational {
-  background-color: #d4edda;
+.service-status.operational,
+.status-badge.status-operational {
+  background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
   color: #155724;
+  border: 1px solid #b1dfbb;
 }
 
-.service-status.degraded {
-  background-color: #fff3cd;
+.service-status.degraded,
+.status-badge.status-degraded {
+  background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
   color: #856404;
+  border: 1px solid #ffe08a;
 }
 
-.service-status.outage {
-  background-color: #f8d7da;
+.service-status.outage,
+.status-badge.status-outage {
+  background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
   color: #721c24;
+  border: 1px solid #f1b0b7;
 }
 
-.service-status.maintenance {
-  background-color: #d1ecf1;
+.service-status.maintenance,
+.status-badge.status-maintenance {
+  background: linear-gradient(135deg, #d1ecf1 0%, #bee5eb 100%);
   color: #0c5460;
+  border: 1px solid #abdde5;
 }
 
 .incidents-section, .history-section {
   background: white;
-  border-radius: 12px;
-  padding: 2rem;
-  margin-bottom: 2rem;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  border-radius: 16px;
+  padding: 2.5rem;
+  margin-bottom: 2.5rem;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.04), 0 1px 4px rgba(0, 0, 0, 0.02);
+  border: 1px solid rgba(255, 111, 155, 0.06);
 }
 
 .incidents-section h2, .history-section h2 {
-  color: #3a2b33;
+  color: #1a1a1a;
   font-size: 1.5rem;
   font-weight: 700;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.75rem;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.75rem;
+  letter-spacing: -0.02em;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid rgba(255, 111, 155, 0.1);
 }
 
 .incidents-section h2 i {
   color: #ffc107;
+  font-size: 1.35rem;
+  filter: drop-shadow(0 2px 4px rgba(255, 193, 7, 0.2));
 }
 
 .history-section h2 i {
   color: #ff6f9b;
+  font-size: 1.35rem;
+  filter: drop-shadow(0 2px 4px rgba(255, 111, 155, 0.2));
 }
 
 .incident-card {
-  background: #fff5f8;
+  background: linear-gradient(135deg, #fffbfc 0%, #fff5f8 100%);
   border-left: 4px solid #ffc107;
-  padding: 1.2rem;
-  border-radius: 8px;
-  margin-bottom: 1rem;
+  padding: 1.5rem;
+  border-radius: 12px;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: all 0.3s ease;
+  border-right: 1px solid rgba(255, 193, 7, 0.1);
+  border-top: 1px solid rgba(255, 193, 7, 0.05);
+  border-bottom: 1px solid rgba(255, 193, 7, 0.05);
+}
+
+.incident-card:hover {
+  transform: translateX(4px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
 }
 
 .incident-card.resolved {
   border-left-color: #28a745;
-  background: #f0f9f4;
+  background: linear-gradient(135deg, #f8fff9 0%, #f0f9f4 100%);
+  border-right-color: rgba(40, 167, 69, 0.1);
+  border-top-color: rgba(40, 167, 69, 0.05);
+  border-bottom-color: rgba(40, 167, 69, 0.05);
 }
 
 .incident-card h4 {
-  color: #3a2b33;
-  font-size: 1.1rem;
+  color: #1a1a1a;
+  font-size: 1.15rem;
   font-weight: 600;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.65rem;
+  letter-spacing: -0.01em;
 }
 
 .incident-card p {
-  color: #5a4a4a;
-  margin-bottom: 0.3rem;
+  color: #4a4a4a;
+  margin-bottom: 0.4rem;
   font-size: 0.95rem;
+  line-height: 1.6;
 }
 
 .incident-card .incident-time {
   color: #6c757d;
   font-size: 0.85rem;
-  font-style: italic;
+  font-style: normal;
+  font-weight: 500;
+  opacity: 0.8;
 }
 
 #metricsDisplay {
@@ -1009,32 +1184,42 @@ body.admin-page {
 }
 
 .metric-card {
-  background: linear-gradient(180deg, #fff, #fffafc);
-  border-radius: 10px;
-  padding: 1.2rem;
+  background: linear-gradient(135deg, #ffffff 0%, #fffafc 100%);
+  border-radius: 16px;
+  padding: 1.75rem 1.5rem;
   text-align: center;
-  border: 1px solid rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(255, 111, 155, 0.1);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+  transition: all 0.3s ease;
+}
+
+.metric-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(255, 111, 155, 0.08);
 }
 
 .metric-card h5 {
   color: #6c757d;
-  font-size: 0.9rem;
-  font-weight: 600;
-  margin-bottom: 0.8rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.08em;
 }
 
 .metric-card .metric-value {
   color: #ff6f9b;
-  font-size: 2rem;
+  font-size: 2.25rem;
   font-weight: 700;
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 8px rgba(255, 111, 155, 0.15);
 }
 
 .metric-card .metric-label {
   color: #5a4a4a;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
+  font-weight: 500;
 }
 
 .refresh-time {

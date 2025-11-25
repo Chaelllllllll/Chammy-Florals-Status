@@ -115,9 +115,11 @@ function displayStatus(data) {
     };
 
     const overallStatus = statusMap[status.overall_status] || statusMap.operational;
-    document.getElementById('overallStatus').innerHTML = `
+    const overallStatusElement = document.getElementById('overallStatus');
+    overallStatusElement.innerHTML = `
         <i class="fas fa-${overallStatus.icon}"></i> ${overallStatus.text}
     `;
+    overallStatusElement.className = `status-${overallStatus.class}`;
 
     document.getElementById('overallBadge').innerHTML = `
         <span class="status-badge status-${overallStatus.class}">
