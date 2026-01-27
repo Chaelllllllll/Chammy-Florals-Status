@@ -1,5 +1,3 @@
-// Status Page - Automated System Monitoring
-// STANDALONE VERSION - Points to main production server
 const API_BASE = 'https://chammyflorals.vercel.app';
 
 console.log('API Base URL:', API_BASE);
@@ -35,8 +33,7 @@ async function fetchStatus() {
         updateRefreshTime();
     } catch (error) {
         console.error('Error fetching status:', error);
-        
-        // If API is down, show manual status check
+
         showFallbackStatus(error);
     }
 }
@@ -44,13 +41,11 @@ async function fetchStatus() {
 function showFallbackStatus(error) {
     document.getElementById('loading').style.display = 'none';
     document.getElementById('content').style.display = 'block';
-    
-    // Display outage status
+
     const fallbackData = {
         status: {
             overall_status: 'outage',
             website_status: 'outage',
-            mobile_app_status: 'outage',
             database_status: 'outage',
             message: 'Unable to connect to monitoring system',
             last_check: new Date().toISOString()
@@ -74,14 +69,12 @@ function showFallbackStatus(error) {
     displayIncidents(fallbackData.activeIncidents);
     displayMetrics(fallbackData.metrics);
     updateRefreshTime();
-    
-    // Remove any existing warning banner first
+
     const existingWarning = document.getElementById('fallbackWarning');
     if (existingWarning) {
         existingWarning.remove();
     }
-    
-    // Add warning banner at the top of content
+
     const contentDiv = document.getElementById('content');
     if (contentDiv) {
         const warning = document.createElement('div');
@@ -106,7 +99,6 @@ function showFallbackStatus(error) {
 function displayStatus(data) {
     const { status } = data;
 
-    // Overall status
     const statusMap = {
         operational: { text: 'All Systems Operational', icon: 'check-circle', class: 'operational' },
         degraded: { text: 'Partial System Outage', icon: 'exclamation-triangle', class: 'degraded' },
@@ -131,11 +123,9 @@ function displayStatus(data) {
         document.getElementById('statusMessage').textContent = status.message;
     }
 
-    // Services
     const servicesGrid = document.getElementById('servicesGrid');
     const servicesList = [
         { name: 'Website', status: status.website_status, icon: 'globe' },
-        { name: 'Mobile App', status: status.mobile_app_status, icon: 'mobile-alt' },
         { name: 'Database', status: status.database_status, icon: 'database' }
     ];
 
@@ -268,8 +258,6 @@ function updateRefreshTime() {
         `Last updated: ${now.toLocaleTimeString()}`;
 }
 
-// Initial load
 fetchStatus();
 
-// Auto-refresh every 30 seconds
 setInterval(fetchStatus, 30000);
